@@ -11,17 +11,16 @@ title: "  ㄴ Identify feature"
 Identify lets you review the OSS information the scanner detected and correct it.
 
 The fields you can change are OSS Name, OSS Version, License, Download location, Comment, and Exclude.    
-Copyright stays the Scanned value, so Identify cannot change it.
+Copyright keeps the Scanned value, so it cannot be changed.    
 
-Source and Binary results are stored by path. Dependency results are stored by purl.     
+Source and Binary results are stored by path. Dependency results are stored with purl as the key.     
 When you analyze the same project again, the Identified information saved for that path or purl appears.    
 If the new analysis has a different Scanned value, it is not applied automatically.     
 - See [When you analyze again](#rescan) for how to handle that.    
 
-
 <div class="note">You cannot Identify while an analysis is queued or running, or when the project is archived.</div>
 
-### Values you save
+### What to enter for each column
 {: #fields .under-bar-title}
 
 | Column | What to enter |
@@ -47,12 +46,10 @@ If two or more OSS are detected on one path, each OSS is shown separately.
 
 The status is whether the value on screen is the same as the Scanned value. Hover the dot to read the status.
 
-| Status | Dot | Meaning |
-|:-------|:----|:--------|
-| Scanned | Blue | The value on screen is the same as this analysis result. |
-| Identified | Yellow | A saved value is in effect. The file card shows an Identified or Scanned tag. |
-| Partly identified | Half yellow | Folders only. Some of the files with OSS below that folder are Identified, and that folder has no folder rule. |
-| No dot | | A file with no OSS. It does not receive a folder rule. |
+- **Scanned** : A blue dot. The value on screen is the same as this analysis result.
+- **Identified** : A yellow dot. A saved value is in effect. The file card shows an Identified or Scanned tag.
+- **Partly identified** : A half-yellow dot. Folders only. Some of the files with OSS below that folder are Identified, and that folder has no folder rule.
+- **No dot** : A file with no OSS. It does not receive a folder rule.
 
 If the folder has a folder rule, or every file with OSS below it is Identified, the folder dot is yellow.
 
@@ -98,7 +95,7 @@ It is separate from the Identified value and cannot be changed.
 
 Click one file (Source or Binary) or one package (Dependency).
 
-1. Edit the values on the OSS card. The fields are the same as [Values you save](#fields). For License, type in the cell or choose from the list with **...** on the right.
+1. Edit the values on the OSS card. The fields are the same as [What to enter for each column](#fields). For License, type in the cell or choose from the list with **...** on the right.
 2. Check **Exclude from the report** to leave the row out of the report.
 3. Press **Save**. The screen opens again and the status changes.
 
@@ -149,7 +146,7 @@ A folder rule remains after another analysis. A change in one file's scanner val
 
 
 
-### 4. Choose a license from the list
+### 3-4. How to change a license
 {: .specific-title}
 
 On the OSS table and the file card, press **...** directly. In Bulk Edit, **...** on the License field opens after you check that field.
@@ -170,18 +167,14 @@ In the OSS table, select the row to restore. On a file card or a Dependency card
 
 ![reset](images/7_fl_ss_v2_reset.png){: .styled-image}
 
-| No. | Name | Description |
-|:---:|:-----|:------------|
-| 1 | **Row selection** | The row to restore. Selecting it turns **Reset** on. |
-| 2 | **Reset** | Opens the confirmation dialog. |
+- **1. Row selection** : The row to restore. Selecting it turns **Reset** on.
+- **2. Reset** : Opens the confirmation dialog.
 
 ![reset_dialog](images/7_fl_ss_v2_reset_dialog.png){: .styled-image}
 
-| No. | Name | Description |
-|:---:|:-----|:------------|
-| 1 | **Comparison** | Yellow is the current Identified value. Gray is the Scanned value it will return to. |
-| 2 | **Cancel** | Leaves the value unchanged. |
-| 3 | **Reset** | Clears the saved value and changes the status to Scanned. |
+- **1. Comparison** : Yellow is the current Identified value. Gray is the Scanned value it will return to.
+- **2. Cancel** : Leaves the value unchanged.
+- **3. Reset** : Clears the saved value and changes the status to Scanned.
 
 Scanned rows selected along with it stay as they are. If there are unsaved edits, you are asked first whether to discard them.
 
@@ -207,7 +200,7 @@ Upload the file during [FOSSLight Hub Identification](https://fosslight.org/hub-
 ![project_summary](images/7_fl_ss_v2_summary.png){: .styled-image}
 
 
-## When you analyze again
+### When you analyze again
 {: #rescan .left-bar-title}
 
 When you analyze the same project again, a file with the same path and a package with the same purl show the Identified value you saved.
@@ -216,11 +209,16 @@ That value is applied automatically only when the Scanned values for name, versi
 
 ![held_back](images/7_fl_ss_v2_held.png){: .styled-image}
 
-| No. | Name | Description |
-|:---:|:-----|:------------|
-| 1 | **Warning** | How many identifications were not applied after reanalysis. The text is `재분석 후 N건의 Identified 값이 적용되지 않았습니다. Scanned 값이 이전과 달라졌습니다.` |
-| 2 | **해당 항목 보기** | Opens only the rows that were not applied. The text changes to `적용되지 않은 N건만 표시하고 있습니다.` and the button becomes **전체 목록 보기**. |
-| 3 | **Warning icon** | The icon in front of OSS Name. Compare the previous Scanned value, the new Scanned value, and the Identified value. Until you handle it here, the saved value for that row is not applied. |
+- **1. Warning**
+    - How many identifications were not applied after reanalysis.     
+        - `재분석 후 N건의 Identified 값이 적용되지 않았습니다. Scanned 값이 이전과 달라졌습니다.`
+- **2. 해당 항목 보기**
+    - Opens only the rows that were not applied.
+        - The text changes to `적용되지 않은 N건만 표시하고 있습니다.` and the button becomes **전체 목록 보기**.
+- **3. Warning icon**
+    - The icon in front of OSS Name.
+    - Compare the previous Scanned value, the new Scanned value, and the Identified value.
+    - Until you handle it here, the saved value for that row is not applied.
 
 ![held_back_dialog](images/7_fl_ss_v2_held_dialog.png){: .styled-image}
 
