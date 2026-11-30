@@ -106,7 +106,7 @@ Click one file (Source or Binary) or one package (Dependency).
 **Reset** on the card clears an Identified value saved on that card and returns the Scanned value. It turns on only when that card's checkbox is selected.     
 See [Reset](#identify-reset).
 
-Selecting a package shows the same OSS fields plus **Depends on** and **Required by**, so you can see the dependency relationship.
+On the Dependency tab, selecting a package shows the same OSS fields plus **Depends on** and **Required by**, so you can see how the packages depend on each other.
 
 ### 3-2. Change several rows at once
 {: .specific-title}
