@@ -106,7 +106,7 @@ Click one file (Source or Binary) or one package (Dependency).
 **Reset** on the card clears an Identified value saved on that card and returns the Scanned value. It turns on only when that card's checkbox is selected.     
 See [Reset](#identify-reset).
 
-Selecting a package shows the same OSS fields plus **Depends on** and **Required by**, so you can see the dependency relationship.
+On the Dependency tab, selecting a package shows the same OSS fields plus **Depends on** and **Required by**, so you can see how the packages depend on each other.
 
 ### 3-2. Change several rows at once
 {: .specific-title}
@@ -230,4 +230,8 @@ The dialog title is `적용되지 않은 Identify 결과`. A new Scanned value t
 
 A record whose path or purl is not in this analysis does not appear in the list and is not included in the warning count. If the same path or purl appears in a later analysis, that record comes back.
 
-If you analyze only Source, only Binary, or only Dependency again, the screen shows that analysis. Saved values for a kind this analysis did not cover stay as they are. Analyzing only Source again still keeps the values saved for Dependency. A folder rule is not cleared by this warning, and it keeps applying to paths below it that have OSS.
+If you analyze only Source, only Binary, or only Dependency again, the screen shows that analysis.     
+Saved values for a kind this analysis did not cover stay as they are.     
+Analyzing only Source again still keeps the values saved for Dependency.     
+A folder rule is not cleared by this warning, and it keeps applying to paths below it that have OSS.    
+
