@@ -65,10 +65,12 @@ Source, binary and dependency analysis is performed using [FOSSLight Scanner](ht
 ### Analysis Result
 {: .specific-title}
 
-From 3.0.0, open a finished analysis from the counts on the project page. The screen is a tree on the left and an OSS table on the right, and that is where you review detections and Identify them.  
-Identify stores the OSS name, version, license, download location, comment, and exclude flag you confirm on top of the scanner values. The saved values are matched again after a later analysis, by path for a file and by purl for a dependency, and they are included in the FOSSLight Report you upload during [FOSSLight Hub Identification](https://fosslight.org/hub-guide-en/tutorial/1_project/2_Identification/).
+From 3.0.0, when an analysis finishes, click a count on the project page to open the result. Review the detections in the tree on the left and the OSS table on the right, then Identify them.  
+Identify updates the scanner result with the OSS name, version, license, download location, comment, and exclude information you confirm.     
+If you analyze the project again, the same path (Source, Binary) or the same purl (Dependency) shows the Identified information instead of the scan result, and that information is included in the FOSSLight Report.     
 
-Only the project creator, an editor added in Settings, and an admin can Identify. Everyone else can read the values. Identify is also closed while an analysis is running or the project is archived.
+Only the Creator and an Editor can Identify.    
+You cannot edit while an analysis is running or the project is archived.
 
 ![analysis_result](images/7_fl_ss_v2_summary.png){: .styled-image}
 
@@ -97,10 +99,12 @@ The counts open the screen below. The tabs switch among Dependency, Source, Bina
 8. **License chips** : the name keeps only paths with that license. The count lists the files with that license. A long list opens with **+ more**. Remove a selected license from the chip above the tree.
 9. **Edit** : opens the dialog that changes every ticked row.
 10. **Save** : stores values typed directly into the cells.
-11. **By folder / All files** : By folder lists the folders and files directly inside the selection. All files lists every file below it, at any depth.
+11. **By folder / All files** : By folder lists the folders and files directly under the selected folder. All files lists every file.
 12. **Identified only** : keeps rows whose status is Identified.
 
-The OSS table of the file tree. A search under a column header matches part of the cell and ignores case. When several columns have a search, a row has to match all of them.
+#### OSS Table
+- A search under a column header matches part of the cell and ignores case.     
+- When several columns are searched together, only rows that match every search remain.
 
 ![oss_table](images/7_fl_ss_v2_oss_table.png){: .styled-image}
 
@@ -110,13 +114,13 @@ The OSS table of the file tree. A search under a column header matches part of t
 4. **OSS Version**
 5. **License** : **...** opens the FOSSLight license list. Several licenses are stored separated by commas.
 6. **Download location**
-7. **Copyright** : a long value is shortened. It comes from the scanner, so Identify does not change it. Hover the cell to see every copyright. When there are three or more lines, click to copy them.
+7. **Copyright** : The cell keeps the scanned value, and Identify does not change it. Hover the cell to see every copyright. When there are three or more lines, click to copy them.
 8. **Exclude** : when checked, that row is left out of the FOSSLight Report.
 9. **Comment**
 10. **folder rule** : saving an edit on a folder row applies those values to every path below it that already has OSS. A value saved on a file wins over the folder rule. A row that receives the folder's values is marked **inherited**. A file with no OSS is left out of the rule.
 11. **Info icon** : that path has been identified.
 
-The Copyright tab.
+#### Copyright Tab
 
 ![copyright](images/7_fl_ss_v2_copyright.png){: .styled-image}
 
@@ -126,7 +130,7 @@ The Copyright tab.
 4. **COUNT** : how many files show that statement. On the Dependency screen the count is packages. Choosing a statement lists only the items that contain it.
 5. **Page size** : how many copyrights one page shows.
 
-The Dependency tree.
+#### Dependency Tree
 
 ![dependency_tree](images/7_fl_ss_v2_dependency.png){: .styled-image}
 
@@ -136,7 +140,7 @@ The Dependency tree.
 4. **Licenses** : the license tab for the selected group. Same as 7 on the file tree.
 5. **License chips** : same as 8 on the file tree.
 
-The Dependency OSS table. It has no Comment column. Open a package to read Comment on its card.
+#### Dependency OSS Table
 
 ![dependency_table](images/7_fl_ss_v2_dependency_table.png){: .styled-image}
 
@@ -152,7 +156,9 @@ The Dependency OSS table. It has no Comment column. Open a package to read Comme
 10. **Relationship badge** : Direct, Transitive, or Root package.
 11. **Info icon** : that package has been identified.
 
-A file card. Selecting a package opens the same OSS fields, plus **Depends on** and **Required by**, so you can follow the dependency links.
+#### File card
+- For Source and Binary, the card shows the OSS information together with the Code section, where you can check the evidence behind the OSS the scanner detected.
+- For Dependency, the card shows the OSS information together with **Depends on** and **Required by**, so you can see that package's dependency relationships.
 
 ![file_oss](images/7_fl_ss_v2_file.png){: .styled-image}
 
@@ -167,4 +173,4 @@ A file card. Selecting a package opens the same OSS fields, plus **Depends on** 
 9. **Copyright**
 10. **Exclude from the report** : the same flag as Exclude in the table.
 11. **Save**
-12. **Code** : highlights the matched lines.
+12. **Code** : In the Code section, check the evidence the scanner used for the detected OSS information.
