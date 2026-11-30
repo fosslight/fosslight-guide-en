@@ -158,7 +158,7 @@ On the OSS table and the file card, press **...** directly. In Bulk Edit, **...*
 ![license_picker](images/7_fl_ss_v2_license.png){: .styled-image}
 
 
-### 5. Restore a saved value
+### 4. Restore a saved value
 {: #identify-reset .specific-title}
 
 This clears an Identified value saved directly on a row and returns that row to the Scanned value from this analysis.
@@ -167,14 +167,14 @@ In the OSS table, select the row to restore. On a file card or a Dependency card
 
 ![reset](images/7_fl_ss_v2_reset.png){: .styled-image}
 
-- **1. Row selection** : The row to restore. Selecting it turns **Reset** on.
-- **2. Reset** : Opens the confirmation dialog.
+**1. Row selection** : The row to restore. Selecting it turns **Reset** on.
+**2. Reset** : Opens the confirmation dialog.
 
 ![reset_dialog](images/7_fl_ss_v2_reset_dialog.png){: .styled-image}
 
-- **1. Comparison** : Yellow is the current Identified value. Gray is the Scanned value it will return to.
-- **2. Cancel** : Leaves the value unchanged.
-- **3. Reset** : Clears the saved value and changes the status to Scanned.
+**1. Comparison** : Yellow is the current Identified value. Gray is the Scanned value it will return to.
+**2. Cancel** : Leaves the value unchanged.
+**3. Reset** : Clears the saved value and changes the status to Scanned.
 
 Scanned rows selected along with it stay as they are. If there are unsaved edits, you are asked first whether to discard them.
 
@@ -182,7 +182,7 @@ Resetting a folder row restores that rule and the paths below it that were using
 
 A row that was not applied after reanalysis is handled in the comparison dialog.
 
-### 6. Download the report and upload it to Hub
+### 5. Download the report and upload it to Hub
 {: .specific-title}
 
 **FOSSLight Report** on the project page is the file to upload in Hub Identification. The Download icon on the project list also downloads it.
@@ -209,13 +209,13 @@ That value is applied automatically only when the Scanned values for name, versi
 
 ![held_back](images/7_fl_ss_v2_held.png){: .styled-image}
 
-- **1. Warning**
+1. **Warning**
     - How many identifications were not applied after reanalysis.     
         - `재분석 후 N건의 Identified 값이 적용되지 않았습니다. Scanned 값이 이전과 달라졌습니다.`
-- **2. 해당 항목 보기**
+2. **해당 항목 보기**
     - Opens only the rows that were not applied.
         - The text changes to `적용되지 않은 N건만 표시하고 있습니다.` and the button becomes **전체 목록 보기**.
-- **3. Warning icon**
+3. **Warning icon**
     - The icon in front of OSS Name.
     - Compare the previous Scanned value, the new Scanned value, and the Identified value.
     - Until you handle it here, the saved value for that row is not applied.
