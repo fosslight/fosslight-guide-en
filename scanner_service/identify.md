@@ -132,7 +132,7 @@ Selecting a package shows the same OSS card fields, plus **Depends on** and **Re
 1. In the OSS table, tick the checkbox at the start of each row you want to change together. The checkbox in the table header selects every row on the page.
 2. Press **Edit**.
 3. Tick only the fields you want to change. Fields you leave unticked stay as they are on every selected row.
-4. Enter the information to change in each ticked field. To clear a value, tick that field and leave it empty.
+4. Enter the information to change in each ticked field. To clear a value, tick that field and leave it empty. For Exclude, choose **Exclude** (leave the row out of the report) or **Include** (keep the row in the report).
 5. Press **Change**. The ticked fields are saved immediately on every selected row.
 
 ![edit_oss](images/7_fl_ss_v2_edit.png){: .styled-image}
