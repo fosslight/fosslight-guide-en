@@ -30,7 +30,7 @@ If the new analysis has a different Scanned value, it is not applied automatical
 | License | The license you confirmed. Separate several licenses with commas. A change in order alone is not treated as a change. |
 | Download location | A URL where the source code can be downloaded. |
 | Comment | A comment you can leave as a note. |
-| Exclude | When checked, that row is left out of the FOSSLight Report. Same as **Exclude from the report** on the file card. |
+| Exclude | When checked, that row is written as Exclude in the FOSSLight Report. |
 | Copyright | Copyright keeps the Scanned value, so it cannot be changed. |
 
 If you press **Save** without editing, the cell stays the Scanned value.    
@@ -96,7 +96,7 @@ It is separate from the Identified value and cannot be changed.
 Click one file (Source or Binary) or one package (Dependency).
 
 1. Edit the values on the OSS card. The fields are the same as [What to enter for each column](#fields). For License, type in the cell or choose from the list with **...** on the right.
-2. Check **Exclude from the report** to leave the row out of the report.
+2. If the OSS is not used, check **Exclude from the report**.
 3. Press **Save**. The screen opens again and the status changes.
 
 ![file_oss](images/7_fl_ss_v2_file.png){: .styled-image}
@@ -116,7 +116,7 @@ Use this to put the same change on several files or packages.
 1. In the OSS table, select the checkbox of each row to change. The checkbox in the header selects every row on that page.
 2. Press **Edit**.
 3. Check only the fields to change and enter the values. Fields you leave unchecked stay as they are on every selected row.
-4. To clear a value, check that field and leave it empty. For Exclude, choose **Exclude** (leave the row out of the report) or **Include** (keep the row in the report).
+4. To clear a value, check that field and leave it empty. For Exclude, choose **Exclude** (exclude all) or **Include** (clear every exclude).
 5. Press **Change**. The change is saved immediately on every selected row.
 
 If the table value matches this analysis result, the status is Scanned. If the saved value differs, the status is Identified.
@@ -191,7 +191,6 @@ The file name is **fosslight_report_YYMMDD_{part of the UUID}.xlsx**.
 
 - If an Identified value is in effect, the report includes that value.
 - If there is no Identified value yet, the report is the Scanned result as it is.
-- A row with Exclude checked is left out of the report.
 
 If you restore every saved value to the previous Scanned value and no saved record remains, later downloads are the scanner result again.
 
@@ -205,7 +204,8 @@ Upload the file during [FOSSLight Hub Identification](https://fosslight.org/hub-
 
 When you analyze the same project again, a file with the same path and a package with the same purl show the Identified value you saved.
 
-That value is applied automatically only when the Scanned values for name, version, license, Download location, Comment, and Exclude all match the previous analysis. If any of them differ, the screen shows the new scanner value and a warning appears above the table.
+That value is applied automatically only when the Scanned values for name, version, license, Download location, Comment, and Exclude all match the previous analysis.     
+**If any of them differ, the screen shows the new scanner value and a warning appears above the table.**
 
 ![held_back](images/7_fl_ss_v2_held.png){: .styled-image}
 
