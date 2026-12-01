@@ -99,7 +99,7 @@ Private repository (**Private Git**)
 
 From 3.0.0, when an analysis finishes, click a count on the project page to open the result. Review the detections in the tree on the left and the OSS table on the right, then Identify them.
 
-[**Identify**](identify.md) updates the scanner result with the OSS name, version, license, Download location, Comment, and Exclude you confirm.       
+[**Identify**](identify.md) updates the scanner result with the confirmed OSS name, version, license, Download location, Comment, and Exclude information.       
 
 If you analyze the same project again, the same Path (Source, Binary) or the same purl (Dependency) shows the Identified information instead of the scan result.     
 
@@ -153,7 +153,7 @@ A search under a column matches part of the cell and ignores case. When several 
 5. **License** : You can select a license from the list with the **...** button. Several licenses are stored separated by commas.
 6. **Download location** : URL where the OSS source code can be downloaded.
 7. **Copyright** : The scanned value, unchanged by Identify. Hover the cell to see every copyright. When there are three or more lines, click to copy them.
-8. **Exclude** : When checked, that row is left out of the FOSSLight Report.
+8. **Exclude** : When checked, that row is written as Exclude in the FOSSLight Report.
 9. **Comment** : A note left on this row.
 10. **folder rule** : Saving an edit on a folder row gives the same values to every path below it that already has OSS. A value saved on a file wins. A row that receives the folder's values is marked **inherited**. A file with no OSS is left out.
 11. **Info icon** : That path has been identified.
@@ -214,6 +214,6 @@ A search under a column matches part of the cell and ignores case. When several 
 7. **Download location** : URL where the OSS source code can be downloaded.
 8. **Comment** : A note left on this item.
 9. **Copyright** : The scanned value. Identify does not change it.
-10. **Exclude from the report** : Same as Exclude in the table. When checked, the row is left out of the report.
+10. **Exclude from the report** : When checked, that OSS is written as Exclude in the FOSSLight Report.
 11. **Save** : Saves the values edited on the card.
 12. **Code** : The evidence the scanner used for the detected OSS information.
