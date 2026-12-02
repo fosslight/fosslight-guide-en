@@ -90,20 +90,25 @@ Private repository (**Private Git**)
 
 `Optional`.
 
-- **Analyze dependencies recursively** : Finds manifests in subdirectories as well as the top directory and analyzes dependencies. Select **Enable recursive analysis**.
-- **Package Manager Environment** : Analyzes with a specific package manager version. Choose a language or package manager, then select a version.
+- **Analyze dependencies recursively**
+    - Finds manifests in subdirectories as well as the top directory, and analyzes their dependencies.
+    - Select **Enable recursive analysis**.
+- **Package Manager Environment**
+    - Analyzes with a specific package manager version.
+    - Choose a language or package manager, then select a version.
 
 
 ### Analysis Result
 {: .specific-title}
 
-From 3.0.0, when an analysis finishes, click a count on the project page to open the result. Review the detections in the tree on the left and the OSS table on the right, then Identify them.
+When an analysis finishes, click each analysis count on the project page to open the result.     
+Review the detections in the tree on the left and the OSS table on the right, then Identify them.
 
 [**Identify**](identify.md) updates the scanner result with the confirmed OSS name, version, license, Download location, Comment, and Exclude information.       
 
 If you analyze the same project again, the same Path (Source, Binary) or the same purl (Dependency) shows the Identified information instead of the scan result.     
 
-Only the Creator and an Editor can Identify.
+Only a Creator or an Editor with permission to edit can use Identify.
 
 <div class="note">You cannot edit while an analysis is running or the project is archived.</div>
 
@@ -111,38 +116,47 @@ Only the Creator and an Editor can Identify.
 
 1. **Dependency** : Number of detected packages. The number opens the Dependency tree.
 2. **Source** : Number of source files with OSS. The number opens the Source file tree.
-3. **Binary** : Number of binary files. The number opens the Binary file tree. A count of 0 does not open it.
-4. **FOSSLight Report** : The report to upload in Hub Identification. If you have saved an Identify, the confirmed values are included. Before that, it is the scanner result.
+3. **Binary** : Number of binary files. The number opens the Binary file tree.
+4. **FOSSLight Report** : A report you can upload in the Identification step of FOSSLight Hub. If Identify was used, the report includes the edited information. Otherwise it is the scanned result.
 5. **AI** : You can check the summary, risk, and recommended actions.    
-6. **Log** : The icon beside a run in Pipelines. It downloads that run's log.
-7. **Files** : Uploaded files and folders. An item opens the file tree. Dependency packages are not in this list. Check them from 1.
+6. **LOG** : You can check the run log for each analysis.
+7. **Files** : The analyzed files and folders. An item opens the file tree. Dependency packages are not in this list. Check them from 1.
 
 #### Result screen
 {: .specific-title}
 
-Clicking each analysis count at the top of the project opens the screen below.     
-The tabs switch among Dependency, Source, Binary, and Source + Binary.     
-When you move between the path-based Source and Binary tabs, the path and filters you were using stay in place.    
+- Clicking each analysis count at the top of the project opens the screen below.     
+- The tabs above switch among Dependency, Source, Binary, and Source + Binary.     
+- When you move between the path-based Source and Binary tabs, the path and filters you were looking at stay in place.    
 
 ![source_explorer](images/7_fl_ss_v2_source.png){: .styled-image}
 
-1. **Result tabs** : Dependency, Source, Binary, and Source + Binary. The counts are packages, source files with OSS, binary files, and the last two added together. A tab whose count is 0 cannot be selected.
-2. **Filter by name** : Keeps loaded items whose name contains the text.
-3. **Only with OSS** : On the Source and Binary trees, shows only files that have OSS. Turn it off to show files with no detection.
-4. **Collapse / expand** : Collapses or expands every loaded folder. Drag the boundary between the tree and the right pane to resize it.
-5. **Status dot** : The dot beside a name. Blue is Scanned, yellow is Identified, and a half-yellow dot is Partly identified. Hover the dot to read the status.
-6. **Folder count** : How many files below that folder have OSS.
-7. **Licenses** : Licenses found below the selected folder, shown as a bar and chips. The order is Copyleft, Proprietary, Unclassified, Weak Copyleft, Permissive, Proprietary Free.
-8. **License chips** : The name keeps only paths with that license. The count opens the list of files with that license. A long list opens with **+ more**. Remove a selected license from the chip above the tree.
-9. **Edit** : You can use Bulk Edit to change the checked rows at once.
-10. **Save** : Saves values typed directly into the cells.
-11. **By folder / All files** : By folder lists the folders and files directly under the selected folder. All files lists every file.
-12. **Identified only** : Keeps rows whose status is Identified.
+1. **Result tabs**
+    - Dependency, Source, Binary, and Source + Binary.
+    - The counts are the number of packages, source files with OSS, binaries, and Source plus Binary together.
+    - A tab whose count is 0 cannot be selected.
+2. **Filter by name** : Keeps loaded items whose name contains the text you entered.
+3. **Only with OSS** : On the Source and Binary trees, shows only files that have OSS. Turn it off to see files where no OSS was detected.
+4. **Collapse / expand** : Collapses or expands the whole tree.
+5. **Status dot** : Blue is Scanned, yellow is Identified, and a half-yellow dot is Partly identified. Hover the dot to read the status.
+6. **Folder count** : How many files in the folder have OSS.
+7. **Licenses**
+    - Licenses found below the selected folder.
+    - Shown as a bar and chips. The order is Copyleft, Proprietary, Unclassified, Weak Copyleft, Permissive, Proprietary Free.
+8. **License chip**
+    - Click a license chip to see the paths that have that license.
+    - The count opens the list of files with that license.
+    - When there are too many kinds, expand the list with **+ more**.
+9. **Edit** : Bulk Edit, which changes the checked rows at once.
+10. **Save** : Saves the edited values.
+11. **By folder / All files** : By folder shows the folders and files directly under the folder selected in the tree. All files shows every file on that path.
+12. **Identified only** : Shows only items changed with Identify.
 
 #### OSS Table
 {: #oss-table .under-bar-title}
 
-A search under a column matches part of the cell and ignores case. When several columns are searched together, only rows that match every search remain.
+- A search inside a column matches part of the cell and ignores case.
+- When several columns are searched together, only rows that match every search remain.
 
 ![oss_table](images/7_fl_ss_v2_oss_table.png){: .styled-image}
 
@@ -152,11 +166,19 @@ A search under a column matches part of the cell and ignores case. When several 
 4. **OSS Version** : Open Source Software version.
 5. **License** : You can select a license from the list with the **...** button. Several licenses are stored separated by commas.
 6. **Download location** : URL where the OSS source code can be downloaded.
-7. **Copyright** : The scanned value, unchanged by Identify. Hover the cell to see every copyright. When there are three or more lines, click to copy them.
+7. **Copyright**
+    - Shown as the Scanned value. Identify cannot change it.
+    - Hover the cell to see every copyright. When there are three or more lines, click to copy them.
 8. **Exclude** : When checked, that row is written as Exclude in the FOSSLight Report.
-9. **Comment** : A note left on this row.
-10. **folder rule** : Saving an edit on a folder row gives the same values to every path below it that already has OSS. A value saved on a file wins. A row that receives the folder's values is marked **inherited**. A file with no OSS is left out.
-11. **Info icon** : That path has been identified.
+9. **Comment** : A note left on that OSS.
+10. **folder rule**
+    - With Identify, you can apply the same information to a whole folder.
+    - A value saved directly on a file takes priority over the folder rule.
+    - If a folder rule from a parent path applies, the row is marked **inherited**.
+    - A file with no OSS does not receive it.
+11. **Identified icon**
+    - Shows that the row has been identified.
+    - **Identified only** at the top of the OSS table lists only those rows.
 
 #### Copyright Tab
 {: .under-bar-title}
@@ -166,7 +188,7 @@ A search under a column matches part of the cell and ignores case. When several 
 1. **Copyright** : The menu for checking copyrights.
 2. **Copy** : Copies every copyright shown on the screen.
 3. **Search** : Keeps items that contain the text you entered.
-4. **COUNT** : How many files contain that statement. On Dependency, the count is packages. Choosing a statement keeps only the items that contain it.
+4. **Count** : How many files that copyright was detected in. Click the copyright to keep only those items.
 5. **Page size** : How many copyrights one page shows.
 
 #### Dependency Tree
@@ -174,11 +196,13 @@ A search under a column matches part of the cell and ignores case. When several 
 
 ![dependency_tree](images/7_fl_ss_v2_dependency.png){: .styled-image}
 
-1. **By dep. / All dep.** : By dep. shows the dependency relationship from the packages under Direct. All dep. lists packages in the Direct, Transitive, and Root package groups, and shows each package only once.
-2. **Direct** : Direct packages. Transitive and Root package are in the same tree.
-3. **Package count** : How many packages are below that node.
+1. **By dep. / All dep.**
+    - By dep.: shows the dependency relationship from the packages under Direct.
+    - All dep.: lists packages without their dependency relationship, and shows each package only once.
+2. **Direct** : Direct packages. The tree below shows their transitive dependencies.
+3. **Package count** : How many packages are under that tree.
 4. **Licenses** : Licenses of the selected group. Same as 7 on the result screen.
-5. **License chips** : Same as 8 on the result screen.
+5. **License chip** : Same as 8 on the result screen.
 
 #### Dependency OSS Table
 {: .under-bar-title}
@@ -206,8 +230,10 @@ A search under a column matches part of the cell and ignores case. When several 
 ![file_oss](images/7_fl_ss_v2_file.png){: .styled-image}
 
 1. **Full viewer** : Opens the file details.
-2. **Download** : Downloads the file.
-3. **Identified / Scanned** : Identified means a saved value differs from the scanner. Scanned means the value is still the scanner result.
+2. **Download** : Downloads that file.
+3. **Identified / Scanned**
+    - Identified: the value was changed with Identify.
+    - Scanned: the value is still the scanner result.
 4. **OSS name** : Open Source Software name.
 5. **Version** : Open Source Software version.
 6. **License** : **...** on the right opens the license list, where you select the license you used.
