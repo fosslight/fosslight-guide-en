@@ -215,7 +215,7 @@ In the OSS table, select the row to restore. On a file card or a Dependency card
     - The saved Identified value is cleared and the new scanner value is used.
 2. To keep the saved value, press **Identified 값 적용**. 
     - That value is placed back on top of the new scanner value, and later comparisons use this scanner value as the baseline.
-3. **닫기** leaves the values unchanged and keeps the current state. The warning and the icon remain.
+3. **닫기** leaves the values unchanged and keeps the Identified value that is currently applied. The warning and the icon remain.
 
 - A record whose path or purl is not in this analysis does not appear in the list and is not included in the warning count.
 - If the same path or purl appears in a later analysis, that record comes back.
