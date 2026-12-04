@@ -6,12 +6,31 @@ title: 🚩FOSSLight Scanner Service
 
 # (LGE Only) FOSSLight Scanner Service 
 
+## Contents
+{: .left-bar-title}
+
+- [Overview](#overview)
+- [How to use](#how-to-use)
+  - [Login](#login)
+  - [Create a Project](#create-a-project)
+    - [Project](#project)
+    - [Inputs](#inputs)
+    - [Pipeline](#pipeline)
+    - [Pipeline options](#pipeline-options)
+  - [Analysis Result](#analysis-result)
+    - [Result screen](#result-screen)
+    - [OSS Table](#oss-table)
+    - [Copyright Tab](#copyright-tab)
+    - [Dependency Tree](#dependency-tree)
+    - [Dependency OSS Table](#dependency-oss-table)
+    - [File card](#file-card)
+
 ## Overview
 {: .left-bar-title}
 
 The web service analyzes Source, Binary, and Dependency with [FOSSLight Scanner](https://fosslight.org/fosslight-guide-en/scanner/). Results are produced as a [FOSSLight Report](https://fosslight.org/hub-guide-en/learn/2_fosslight_report.html).
 
-- URL : [http://fs.lge.com](http://fs.lge.com)
+- URL : [https://fs.lge.com](https://fs.lge.com)
 - Supported items
     - [FOSSLight Source Scanner](https://fosslight.org/fosslight-guide-en/scanner/2_source.html)
     - [FOSSLight Binary Scanner](https://fosslight.org/fosslight-guide-en/scanner/3_binary.html)
@@ -37,12 +56,10 @@ Enter your AD account ID and password at [http://fs.lge.com](http://fs.lge.com).
 {: .specific-title}
 
 1. Click **New Project** in the upper right to create a project.
-
-![New Project](images/7_fl_ss_newproject.png){: .styled-image}
+    ![New Project](images/7_fl_ss_newproject.png){: .styled-image}
 
 2. Enter the fields below in **Create a Project**.
-
-![Creat a Project](images/7_fl_ss_create_project.png){: .styled-image}
+    ![Creat a Project](images/7_fl_ss_create_project.png){: .styled-image}
 
 #### Project
 {: .under-bar-title}
@@ -201,25 +218,14 @@ Only a Creator or an Editor with permission to edit can use Identify.
     - All dep.: lists packages without their dependency relationship, and shows each package only once.
 2. **Direct** : Direct packages. The tree below shows their transitive dependencies.
 3. **Package count** : How many packages are under that tree.
-4. **Licenses** : Licenses of the selected group. Same as 7 on the result screen.
-5. **License chip** : Same as 8 on the result screen.
 
 #### Dependency OSS Table
 {: .under-bar-title}
 
 ![dependency_table](images/7_fl_ss_v2_dependency_table.png){: .styled-image}
 
-1. **Row selection** : Selects rows.
-2. **Purl** : Package URL. On a later analysis, the same purl keeps the Identified information.
-3. **OSS Name** : Same as the [OSS Table](#oss-table).
-4. **OSS Version** : Same as the [OSS Table](#oss-table).
-5. **License** : Same as the [OSS Table](#oss-table).
-6. **Download Location** : Same as the [OSS Table](#oss-table).
-7. **Copyright** : Same as the [OSS Table](#oss-table).
-8. **Exclude** : Same as the [OSS Table](#oss-table).
-9. **Identified only** : Same as 12 on the result screen. Keeps rows whose status is Identified.
-10. **Relationship badge** : One of Direct, Transitive, or Root package.
-11. **Info icon** : That package has been identified.
+1. **Purl** : Package URL. On a later analysis, the same purl keeps the Identified information.
+2. **Relationship badge** : One of Direct, Transitive, or Root package.
 
 #### File card
 {: .under-bar-title}
@@ -231,15 +237,5 @@ Only a Creator or an Editor with permission to edit can use Identify.
 
 1. **Full viewer** : Opens the file details.
 2. **Download** : Downloads that file.
-3. **Identified / Scanned**
-    - Identified: the value was changed with Identify.
-    - Scanned: the value is still the scanner result.
-4. **OSS name** : Open Source Software name.
-5. **Version** : Open Source Software version.
-6. **License** : **...** on the right opens the license list, where you select the license you used.
-7. **Download location** : URL where the OSS source code can be downloaded.
-8. **Comment** : A note left on this item.
-9. **Copyright** : The scanned value. Identify does not change it.
-10. **Exclude from the report** : When checked, that OSS is written as Exclude in the FOSSLight Report.
-11. **Save** : Saves the values edited on the card.
-12. **Code** : The evidence the scanner used for the detected OSS information.
+3. **Reset** : Restores the edited values to the Scanned values.
+4. **Code** : The evidence the scanner used for the detected OSS information.

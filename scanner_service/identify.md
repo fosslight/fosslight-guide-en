@@ -66,7 +66,9 @@ On a finished project, review the result and save the corrected OSS information.
 - Source and Binary find files by path. Dependency finds packages by purl.    
 - When you move between the path-based Source and Binary tabs, the path and filters currently applied on the screen stay in place.
 
-![project_summary](images/7_fl_ss_v2_summary.png){: .styled-image}
+![Result counts](images/identify_open_results.png){: .styled-image}
+
+The red boxes are the counts that open the result screen. Click the Dependency, Source, or Binary number.
 
 ### 2. Find the OSS to change
 {: .specific-title}
@@ -77,7 +79,13 @@ On a finished project, review the result and save the corrected OSS information.
 
 - On the Dependency tab, selecting a package shows the same OSS fields plus **Depends on** and **Required by**, so you can see how the packages depend on each other.
 
-![oss_table](images/7_fl_ss_v2_oss_table.png){: .styled-image}
+![Find OSS](images/identify_find_oss.png){: .styled-image}
+
+**Only with OSS**, a folder in the tree, **All files**, and the column search boxes are what you use in this step.
+
+![Dependencies](images/identify_dependency.png){: .styled-image}
+
+Selecting a package shows what it depends on under **Depends on**, and what depends on it under **Required by**.
 
 ### 3-1. Change one file or package
 {: .specific-title}
@@ -88,7 +96,9 @@ Click one file (Source or Binary) or one package (Dependency).
 2. If the OSS is not used, check **Exclude from the report**.
 3. Press **Save**. The screen opens again and the status changes.
 
-![file_oss](images/7_fl_ss_v2_file.png){: .styled-image}
+![File card](images/identify_file_card.png){: .styled-image}
+
+Edit the values on the card. **...** next to License opens the list. To leave the OSS out of the report, check **Exclude from the report** and press **Save**. Copyright cannot be changed.
 
 - **Code** highlights the matched lines based on the Scanned information. 
 - An Identified value is not matched again.
@@ -108,7 +118,13 @@ Use this when you want to change several files or packages to the same informati
 4. To clear a value, check that field and leave it empty. For Exclude, choose **Exclude** (exclude all) or **Include** (clear every exclude).
 5. Press **Change**. The change is saved immediately on every selected row.
 
-![edit_oss](images/7_fl_ss_v2_edit.png){: .styled-image}
+![Select rows](images/identify_bulk_select.png){: .styled-image}
+
+Checking the rows to change turns **Edit** on.
+
+![Bulk edit](images/identify_bulk_dialog.png){: .styled-image}
+
+Check only the fields to change. Choose a license with **...**, and choose **Exclude** or **Include**. **Change** saves the values on every selected row immediately.
 
 ### 3-3. Folder rule
 {: .specific-title}
@@ -120,6 +136,14 @@ Use this to apply the same OSS information to every file under one folder. Depen
 3. Paths below it that have OSS change to those values and are marked **inherited**.
 
 <div class="note">A file with no OSS, and a Dependency package, do not receive the rule.</div>
+
+![Folder rule](images/identify_folder_rule.png){: .styled-image}
+
+Enter the values on the folder row and press **Save**. That row is marked **folder rule**.
+
+![inherited](images/identify_folder_inherited.png){: .styled-image}
+
+Paths with OSS below that folder receive the same values and are marked **inherited**. A value saved directly on a file row is not marked inherited.
 
 #### Folder rule priority
 
@@ -144,7 +168,7 @@ On the OSS table and the file card, press **...** directly.
 3. Press **Apply**. The selected licenses go into the cell.
 4. Then save with **Save** or **Change**.
 
-![license_picker](images/7_fl_ss_v2_license.png){: .styled-image}
+![License list](images/identify_license.png){: .styled-image}
 
 
 ### 4. How to restore an Identified value
@@ -154,12 +178,12 @@ On the OSS table and the file card, press **...** directly.
 
 In the OSS table, select the row to restore. On a file card or a Dependency card, select that card's checkbox. **Reset** turns on only when that row has a value saved directly on it.
 
-![reset](images/7_fl_ss_v2_reset.png){: .styled-image}
+![Reset button](images/identify_reset.png){: .styled-image}
 
 1. **Row selection** : Selecting an Identified row turns the **Reset** button on.    
 2. **Reset** : Opens a popup so you can return the row to the Scanned information.
 
-![reset_dialog](images/7_fl_ss_v2_reset_dialog.png){: .styled-image}
+![Reset comparison](images/identify_reset_dialog.png){: .styled-image}
 
 1. **Comparison** : Yellow is the current Identified value. Gray is the Scanned value it will return to.
 2. **Cancel** : Closes the popup without restoring the value.
@@ -181,7 +205,9 @@ In the OSS table, select the row to restore. On a file card or a Dependency card
 
 - Upload the file during [FOSSLight Hub Identification](https://fosslight.org/hub-guide-en/tutorial/1_project/2_Identification/).
 
-![project_summary](images/7_fl_ss_v2_summary.png){: .styled-image}
+![FOSSLight Report](images/identify_report.png){: .styled-image}
+
+On the project page, click **FOSSLight Report** to download the report.
 
 
 ### When you analyze again
@@ -192,7 +218,7 @@ In the OSS table, select the row to restore. On a file card or a Dependency card
 - That value is applied automatically only when the Scanned values for OSS Name, OSS Version, License, Download location, Comment, and Exclude all match the previous analysis.     
     - **If any of them differ, the screen shows the new scanner value and a warning appears above the table.**
 
-![held_back](images/7_fl_ss_v2_held.png){: .styled-image}
+![Reanalysis warning](images/identify_held.png){: .styled-image}
 
 1. **Warning**
     - How many identifications were not applied after reanalysis.     
@@ -205,7 +231,7 @@ In the OSS table, select the row to restore. On a file card or a Dependency card
     - Compare the previous Scanned value, the new Scanned value, and the Identified value.
     - Until you handle it here, the saved value for that row is not applied.
 
-![held_back_dialog](images/7_fl_ss_v2_held_dialog.png){: .styled-image}
+![Reanalysis comparison](images/identify_held_dialog.png){: .styled-image}
 
 - The dialog title is `적용되지 않은 Identify 결과`.
 - A new Scanned value that changed is shown in bold.
