@@ -202,8 +202,6 @@ In the OSS table, select the row to restore. On a file card or a Dependency card
 
 ![FOSSLight Report](images/identify_report.png){: .styled-image}
 
-On the project page, click **FOSSLight Report** to download the report.
-
 
 ### When you analyze again
 {: #rescan .left-bar-title}
