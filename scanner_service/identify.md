@@ -8,7 +8,7 @@ title: "  ㄴ Identify feature"
 ## Identify
 {: .left-bar-title}
 
-- Identify lets you review the OSS information the scanner detected and correct it.
+- FOSSLight Scanner shows the open source analysis result. Detection results, especially Source analysis, can include OSS that was not actually used, or an item identified as a different OSS. **Identify lets you correct that to the OSS information that was actually used.**
 - The fields you can change are OSS Name, OSS Version, License, Download location, Comment, and Exclude.    
     - Copyright keeps the Scanned value, so it cannot be changed.    
 - Source and Binary results are stored with the path as the key. Dependency results are stored with purl as the key.     
@@ -197,13 +197,8 @@ In the OSS table, select the row to restore. On a file card or a Dependency card
 ### 5. Upload the report to FOSSLight Hub
 {: .specific-title}
 
-- **FOSSLight Report** on the project page is the file to upload in the Identification step of FOSSLight Hub. 
-    - The file name is **fosslight_report_YYMMDD_{first 8 characters of the UUID}.xlsx**.
-- If an Identified value is in effect, the report includes that value.
-- If there is no Identified value, the report is the Scanned result as it is.
-- If you restore every saved value to the previous Scanned value and no saved record remains, later downloads are the scanner result again.
-
-- Upload the file during [FOSSLight Hub Identification](https://fosslight.org/hub-guide-en/tutorial/1_project/2_Identification/).
+- **FOSSLight Report**, which you can download on the screen, is an open source analysis report you can upload in the [FOSSLight Hub Identification](https://fosslight.org/hub-guide-en/tutorial/1_project/2_Identification/) step.
+- The file reflects the Identified information applied to the Scanned result. The file name is **fosslight_report_YYMMDD_{first 8 characters of the UUID}.xlsx**.
 
 ![FOSSLight Report](images/identify_report.png){: .styled-image}
 
@@ -216,7 +211,7 @@ On the project page, click **FOSSLight Report** to download the report.
 - When you analyze the same project again, a file with the same path and a package with the same purl show the Identified value you saved.
 
 - That value is applied automatically only when the Scanned values for OSS Name, OSS Version, License, Download location, Comment, and Exclude all match the previous analysis.     
-    - **If any of them differ, the screen shows the new scanner value and a warning appears above the table.**
+    - **If any of them differ, the new Scanned value is shown and a warning appears above the table.**
 
 ![Reanalysis warning](images/identify_held.png){: .styled-image}
 

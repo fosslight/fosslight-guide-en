@@ -48,7 +48,7 @@ The web service analyzes Source, Binary, and Dependency with [FOSSLight Scanner]
 ### Login
 {: .specific-title}
 
-Enter your AD account ID and password at [http://fs.lge.com](http://fs.lge.com).
+Enter your AD account ID and password at [https://fs.lge.com](https://fs.lge.com).
 
 ![log-in](images/7_fl_ss_login.png){: .styled-image}
 
