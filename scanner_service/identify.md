@@ -215,7 +215,7 @@ In the OSS table, select the row to restore. On a file card or a Dependency card
 
 1. **Warning**
     - How many identifications were not applied after reanalysis.     
-        - `재분석 후 N건의 Identified 값이 적용되지 않았습니다. Scanned 값이 이전과 달라졌습니다.`
+        - `새로운 스캔 결과로 인해 재분석 후 N건의 Identified 정보가 적용되지 않았습니다.`
 2. **해당 항목 보기**
     - Opens only the rows that were not applied.
         - The text changes to `적용되지 않은 N건만 표시하고 있습니다.` and the button becomes **전체 목록 보기**.
@@ -226,20 +226,22 @@ In the OSS table, select the row to restore. On a file card or a Dependency card
 
 ![Reanalysis comparison](images/identify_held_dialog.png){: .styled-image}
 
-- The dialog title is `적용되지 않은 Identify 결과`.
-- A new Scanned value that changed is shown in bold.
-- The Identified time and the author are shown underneath.
+#### Choose which value to use after reanalysis
+When you analyze the same project again and the scanner result differs from the previous analysis, a warning appears.
+In the `적용되지 않은 Identify 결과` dialog, you choose whether to use this scan or keep the Identified value.
+- Scanned value: the result the scanner analyzed. A value that changed in the new scan is shown in bold.
+- Identified value: the value you edited and saved. Under the comparison, you can see who saved it and when.
 
-1. To use the new scan, press **새 Scanned 값 적용**.
-    - The saved Identified value is cleared and the new scanner value is used.
-2. To keep the saved value, press **Identified 값 적용**. 
-    - That value is placed back on top of the new scanner value, and later comparisons use this scanner value as the baseline.
-3. **닫기** leaves the values unchanged and keeps the Identified value that is currently applied. The warning and the icon remain.
+##### Which button should I press?
+- **새 Scanned 적용**: Use this scan. The Identified value that was applied is deleted.
+- **Identified 적용**:
+    - Apply the Identified value you entered.
+    - The next reanalysis checks for changes against this scan.
 
-- A record whose path or purl is not in this analysis does not appear in the list and is not included in the warning count.
-- If the same path or purl appears in a later analysis, that record comes back.
-
-- If you analyze only Source, only Binary, or only Dependency again, the screen shows that analysis.     
-- Saved values for a kind this analysis did not cover stay as they are.     
-- Analyzing only Source again still keeps the values saved for Dependency.     
-- A Folder rule is not cleared by this warning, and it keeps applying to paths below it that have OSS.    
+##### What stays after reanalysis?
+- **A file or package that is not in this scan**
+    - A path or purl from a past analysis that is missing from this one is not included in the warning count.
+    - The record is not deleted. It appears again when the same path or purl comes back.
+- **A saved value for a kind this analysis did not cover**
+    - If you analyze only one of Source, Binary, or Dependency again, the screen shows only that result.
+    - For example, analyzing only Source again still keeps the Identified information for Dependency, but it does not appear as an analysis result.
