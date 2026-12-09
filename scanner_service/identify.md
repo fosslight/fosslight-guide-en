@@ -234,7 +234,7 @@ In the `적용되지 않은 Identify 결과` dialog, you choose whether to use t
 
 ##### Which button should I press?
 - **새 Scanned 적용**: Use this scan. The Identified value that was applied is deleted.
-- **Identified 적용**:
+- **기존 Identified 적용**:
     - Apply the Identified value you entered.
     - The next reanalysis checks for changes against this scan.
 
